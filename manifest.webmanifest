@@ -1,0 +1,10 @@
+{
+  "name": "Family & Life Planner",
+  "short_name": "Family & Life",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3efe7",
+  "theme_color": "#f3efe7",
+  "description": "A shared family and life planner",
+  "icons": []
+}
