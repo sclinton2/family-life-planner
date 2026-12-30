@@ -1,148 +1,37 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3efe7">
-  <meta name="description" content="A shared family and life planner">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-  <title>Family & Life Planner</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3efe7"><meta name="description" content="A shared family and life planner"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Family & Life Planner</title>
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <div class="eyebrow">HOME · FAMILY · EVERYDAY</div>
-      <h1>Family <span>&</span> Life</h1>
-      <p class="subhead">A little more organized. A little more room to enjoy.</p>
-    </div>
-    <div class="date-pill" id="todayLabel"></div>
-  </header>
-
-  <nav class="tabs" aria-label="Planner sections">
-    <button class="tab active" data-view="today">Today</button>
-    <button class="tab" data-view="family">Family</button>
-    <button class="tab" data-view="home">Home</button>
-    <button class="tab" data-view="wellness">Wellness</button>
-    <button class="tab" data-view="meals">Meals</button>
-    <button class="tab" data-view="goals">Goals</button>
-  </nav>
-
-  <main>
-    <section class="view active" id="today">
-      <div class="welcome card">
-        <div>
-          <div class="eyebrow">YOUR DAILY OVERVIEW</div>
-          <h2>Make room for what matters.</h2>
-          <p>Start with the essentials. The rest can wait.</p>
-        </div>
-        <div class="sunmark">✳</div>
-      </div>
-      <div class="grid two">
-        <article class="card">
-          <div class="section-head"><h3>Today's schedule</h3><span class="tag">Calendar connection pending</span></div>
-          <p class="muted">Connect the family's Google Calendars to show confirmed events here.</p>
-          <div class="empty">No live calendar events are connected yet.</div>
-        </article>
-        <article class="card">
-          <div class="section-head"><h3>Today's focus</h3><span class="tag">Gentle reminder</span></div>
-          <ul class="simple-list">
-            <li>Check the family schedule and rides.</li>
-            <li>Choose an easy dinner.</li>
-            <li>Protect a little downtime together.</li>
-          </ul>
-        </article>
-      </div>
-      <div class="grid two">
-        <article class="card">
-          <div class="section-head"><h3>Morning routine</h3><span class="tag" id="workoutDay"></span></div>
-          <div id="workoutDetails" class="workout"></div>
-          <label class="checkline"><input type="checkbox" data-persist="vibration"> 10 minutes vibration plate</label>
-          <label class="checkline"><input type="checkbox" data-persist="meditation"> 5 minutes guided meditation</label>
-          <p class="tiny muted">The vibration plate is separate from the chart workout. Rest days stay rest days.</p>
-        </article>
-        <article class="card">
-          <div class="section-head"><h3>Water tracker</h3><span class="tag">Daily target: 60 oz</span></div>
-          <div class="water-number"><strong id="waterTotal">0</strong><span> / 60 oz</span></div>
-          <div class="progress"><div id="waterBar"></div></div>
-          <div class="water-buttons">
-            <button class="soft-btn" data-water="8">+ 8 oz</button>
-            <button class="soft-btn" data-water="16">+ 16 oz</button>
-            <button class="soft-btn" data-water="-8">− 8 oz</button>
-          </div>
-          <p class="tiny muted">A gentle nudge to sip throughout the day.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="view" id="family">
-      <div class="page-title"><div class="eyebrow">THE PEOPLE & PLANS</div><h2>Family hub</h2><p>One place for schedules, rides and shared responsibilities.</p></div>
-      <div class="grid two">
-        <article class="card"><h3>Family calendar</h3><div class="empty">Google Calendar sync will appear here after secure account setup.</div></article>
-        <article class="card"><h3>Family notes</h3><textarea id="familyNotes" placeholder="Add a family note, reminder or something to remember…"></textarea><button class="primary-btn" id="saveNotes">Save note</button></article>
-      </div>
-      <article class="card"><h3>Shared family tasks</h3><p class="muted">Add small jobs and assign them to a family member.</p>
-        <div class="task-add"><input id="taskText" placeholder="What needs doing?"><select id="taskWho"><option>You</option><option>Randy</option><option>Gavin</option><option>Grayson</option></select><button class="primary-btn" id="addTask">Add</button></div>
-        <div id="familyTasks"></div>
-      </article>
-    </section>
-
-    <section class="view" id="home">
-      <div class="page-title"><div class="eyebrow">A CALMER HOME</div><h2>Home reset</h2><p>Small steps count. No marathon cleaning sessions required.</p></div>
-      <article class="card"><div class="section-head"><h3>Today's 15-minute reset</h3><span class="tag">Suggested checklist</span></div>
-        <div id="homeChecks">
-          <label class="checkline"><input type="checkbox" data-persist="home1"> Clear and wipe kitchen counters</label>
-          <label class="checkline"><input type="checkbox" data-persist="home2"> Load or unload the dishwasher</label>
-          <label class="checkline"><input type="checkbox" data-persist="home3"> Put away items that don't belong</label>
-          <label class="checkline"><input type="checkbox" data-persist="home4"> Quick sweep of the busiest area</label>
-          <label class="checkline"><input type="checkbox" data-persist="home5"> Prep one thing for tomorrow</label>
-        </div>
-      </article>
-    </section>
-
-    <section class="view" id="wellness">
-      <div class="page-title"><div class="eyebrow">TAKE CARE OF YOU</div><h2>Wellness</h2><p>Track consistency, not perfection.</p></div>
-      <div class="grid two">
-        <article class="card"><h3>Chart workout</h3><div id="wellnessWorkout"></div><p class="tiny muted">Workout day is calculated from the December 28, 2026 start date. Follow the chart exactly; scheduled rest days are included.</p></article>
-        <article class="card"><h3>Daily habits</h3>
-          <label class="checkline"><input type="checkbox" data-persist="habitMove"> Movement / chart workout</label>
-          <label class="checkline"><input type="checkbox" data-persist="habitWater"> Kept water nearby</label>
-          <label class="checkline"><input type="checkbox" data-persist="habitPause"> Took a few quiet minutes</label>
-        </article>
-      </div>
-    </section>
-
-    <section class="view" id="meals">
-      <div class="page-title"><div class="eyebrow">LESS STRESS AT DINNER</div><h2>Meals & groceries</h2><p>Keep practice nights simple and prep-friendly.</p></div>
-      <article class="card"><h3>This week's dinner ideas</h3>
-        <ul class="meal-list">
-          <li><strong>Sheet-pan chicken fajitas</strong><span>Peppers, onions, chicken, tortillas or rice.</span></li>
-          <li><strong>Turkey taco bowls</strong><span>Ground turkey, rice, lettuce, salsa and avocado.</span></li>
-          <li><strong>Chicken & veggie pasta</strong><span>Use leftover chicken and add a simple salad.</span></li>
-          <li><strong>Breakfast-for-dinner</strong><span>Eggs, whole-grain toast and fruit.</span></li>
-        </ul>
-      </article>
-      <article class="card"><h3>Grocery list</h3><div class="task-add"><input id="groceryText" placeholder="Add an item"><button class="primary-btn" id="addGrocery">Add</button></div><div id="groceries"></div></article>
-    </section>
-
-    <section class="view" id="goals">
-      <div class="page-title"><div class="eyebrow">ONE STEP AT A TIME</div><h2>Goals & planning</h2><p>Keep the next step visible without turning it into pressure.</p></div>
-      <article class="card"><h3>Planning areas</h3>
-        <div class="goal-row"><strong>Your administrative degree</strong><span>Research program options and budget.</span></div>
-        <div class="goal-row"><strong>Gavin's engineering college research</strong><span>Explore civil and mechanical engineering programs.</span></div>
-        <div class="goal-row"><strong>Barcelona trip</strong><span>Keep a list of questions and confirmed travel details.</span></div>
-        <div class="goal-row"><strong>Driving & first job</strong><span>Keep learner's permit practice and work logistics organized.</span></div>
-      </article>
-      <article class="card"><h3>Important setup note</h3><p class="muted">This starter does not yet connect bank accounts, calendars, shared logins or push notifications. Those require secure services and explicit account authorization.</p></article>
-    </section>
-  </main>
-
-  <footer>FAMILY & LIFE · MAKE ROOM FOR WHAT MATTERS</footer>
-  <script src="app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
-    }
-  </script>
-</body>
-</html>
+<section id="authScreen" class="auth-wrap">
+  <div class="auth-card card">
+    <div class="eyebrow">HOME · FAMILY · EVERYDAY</div><h1>Family <span>&</span> Life</h1><p class="muted">A little more organized. A little more room to enjoy.</p>
+    <div id="authMessage" class="notice" role="status"></div>
+    <label>Email<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
+    <label id="nameLabel">Your name<input id="authName" type="text" autocomplete="name" placeholder="Your name"></label>
+    <div class="auth-actions"><button class="primary-btn" id="signInBtn">Sign in</button><button class="soft-btn" id="signUpBtn">Create account</button></div>
+    <p class="tiny muted">Use the same email address that receives your family invitation. Email confirmation may be required by your Supabase settings.</p>
+  </div>
+</section>
+<div id="appShell" hidden>
+<header class="topbar"><div><div class="eyebrow">HOME · FAMILY · EVERYDAY</div><h1>Family <span>&</span> Life</h1><p class="subhead">A little more organized. A little more room to enjoy.</p></div><div class="account-tools"><span id="signedInAs" class="date-pill"></span><button id="signOutBtn" class="soft-btn">Sign out</button></div></header>
+<nav class="tabs" aria-label="Planner sections"><button class="tab active" data-view="today">Today</button><button class="tab" data-view="family">Family</button><button class="tab" data-view="home">Home</button><button class="tab" data-view="wellness">Wellness</button><button class="tab" data-view="meals">Meals</button><button class="tab" data-view="goals">Goals</button></nav>
+<main>
+<section class="view active" id="today"><div class="welcome card"><div><div class="eyebrow">YOUR DAILY OVERVIEW</div><h2>Make room for what matters.</h2><p>Start with the essentials. The rest can wait.</p></div><div class="sunmark">✳</div></div>
+<div class="grid two"><article class="card"><div class="section-head"><h3>Today's schedule</h3><span class="tag">Calendar connection pending</span></div><p class="muted">Connect the family's Google Calendars to show confirmed events here.</p><div class="empty">No live calendar events are connected yet.</div></article><article class="card"><div class="section-head"><h3>Today's focus</h3><span class="tag">Gentle reminder</span></div><ul class="simple-list"><li>Check the family schedule and rides.</li><li>Choose an easy dinner.</li><li>Protect a little downtime together.</li></ul></article></div>
+<div class="grid two"><article class="card"><div class="section-head"><h3>Morning routine</h3><span class="tag" id="workoutDay">Workout</span></div><div id="workoutDetails" class="workout"></div><label class="checkline"><input type="checkbox" data-persist="vibration"> 10 minutes vibration plate</label><label class="checkline"><input type="checkbox" data-persist="meditation"> 5 minutes guided meditation</label><p class="tiny muted">The vibration plate is separate from the chart workout.</p></article><article class="card"><div class="section-head"><h3>Water tracker</h3><span class="tag">Daily target: 60 oz</span></div><div class="water-number"><strong id="waterTotal">0</strong><span> / 60 oz</span></div><div class="progress"><div id="waterBar"></div></div><div class="water-buttons"><button class="soft-btn" data-water="8">+ 8 oz</button><button class="soft-btn" data-water="16">+ 16 oz</button><button class="soft-btn" data-water="-8">− 8 oz</button></div><p class="tiny muted">Your water entries are private to your account.</p></article></div></section>
+<section class="view" id="family"><div class="page-title"><div class="eyebrow">THE PEOPLE & PLANS</div><h2>Family hub</h2><p>One place for schedules, rides and shared responsibilities.</p></div>
+<article class="card" id="familySetupCard"><h3>Set up your family</h3><p class="muted">If this is your first account, create the family. If you were invited, enter your invitation code.</p><div class="task-add"><input id="familyName" placeholder="Family name"><button class="primary-btn" id="createFamilyBtn">Create family</button></div><div class="task-add"><input id="inviteCodeInput" placeholder="Invitation code"><button class="primary-btn" id="acceptInviteBtn">Accept invitation</button></div></article>
+<div id="familyContent" hidden><div class="grid two"><article class="card"><h3>Family members</h3><div id="memberList" class="empty">Loading members…</div></article><article class="card"><h3>Family notes</h3><textarea id="familyNoteText" placeholder="Add a family note, reminder or something to remember…"></textarea><button class="primary-btn" id="saveNoteBtn">Save note</button><div id="familyNotesList"></div></article></div>
+<article class="card"><h3>Shared family tasks</h3><p class="muted">Add small jobs and assign them to a family member.</p><div class="task-add"><input id="taskText" placeholder="What needs doing?"><select id="taskWho"></select><button class="primary-btn" id="addTaskBtn">Add</button></div><div id="familyTasks"></div></article>
+<article class="card"><h3>Family invitations</h3><p class="muted">Only the family owner can create invitations. Share the generated code privately with the invited person.</p><div id="inviteAdmin" hidden><div class="task-add"><input id="inviteEmail" type="email" placeholder="Their email address"><select id="inviteRole"><option value="member">Family member</option></select><button class="primary-btn" id="createInviteBtn">Create invitation</button></div><div id="inviteResult" class="notice"></div></div><p id="notOwnerText" class="tiny muted" hidden>Invitation management is available to the family owner.</p></article>
+</div></section>
+<section class="view" id="home"><div class="page-title"><div class="eyebrow">A CALMER HOME</div><h2>Home reset</h2><p>Small steps count. No marathon cleaning sessions required.</p></div><article class="card"><div class="section-head"><h3>Today's 15-minute reset</h3><span class="tag">Suggested checklist</span></div><div id="homeChecks"><label class="checkline"><input type="checkbox" data-persist="home1"> Clear and wipe kitchen counters</label><label class="checkline"><input type="checkbox" data-persist="home2"> Load or unload the dishwasher</label><label class="checkline"><input type="checkbox" data-persist="home3"> Put away items that don't belong</label><label class="checkline"><input type="checkbox" data-persist="home4"> Quick sweep of the busiest area</label><label class="checkline"><input type="checkbox" data-persist="home5"> Prep one thing for tomorrow</label></div></article></section>
+<section class="view" id="wellness"><div class="page-title"><div class="eyebrow">TAKE CARE OF YOU</div><h2>Wellness</h2><p>Track consistency, not perfection.</p></div><div class="grid two"><article class="card"><h3>Chart workout</h3><div id="wellnessWorkout"></div><p class="tiny muted">Only the first two days have been confirmed from your original chart. Later days will appear when the chart is rechecked.</p></article><article class="card"><h3>Daily habits</h3><label class="checkline"><input type="checkbox" data-persist="habitMove"> Movement / chart workout</label><label class="checkline"><input type="checkbox" data-persist="habitWater"> Kept water nearby</label><label class="checkline"><input type="checkbox" data-persist="habitPause"> Took a few quiet minutes</label></article></div></section>
+<section class="view" id="meals"><div class="page-title"><div class="eyebrow">LESS STRESS AT DINNER</div><h2>Meals & groceries</h2><p>Keep practice nights simple and prep-friendly.</p></div><article class="card"><h3>This week's dinner ideas</h3><ul class="meal-list"><li><strong>Sheet-pan chicken fajitas</strong><span>Peppers, onions, chicken, tortillas or rice.</span></li><li><strong>Turkey taco bowls</strong><span>Ground turkey, rice, lettuce, salsa and avocado.</span></li><li><strong>Chicken & veggie pasta</strong><span>Use leftover chicken and add a simple salad.</span></li><li><strong>Breakfast-for-dinner</strong><span>Eggs, whole-grain toast and fruit.</span></li></ul></article><article class="card"><h3>Grocery list</h3><div class="task-add"><input id="groceryText" placeholder="Add an item"><button class="primary-btn" id="addGroceryBtn">Add</button></div><div id="groceries"></div></article></section>
+<section class="view" id="goals"><div class="page-title"><div class="eyebrow">ONE STEP AT A TIME</div><h2>Goals & planning</h2><p>Keep the next step visible without turning it into pressure.</p></div><article class="card"><h3>Planning areas</h3><div class="goal-row"><strong>Your administrative degree</strong><span>Research program options and budget.</span></div><div class="goal-row"><strong>Gavin's engineering college research</strong><span>Explore civil and mechanical engineering programs.</span></div><div class="goal-row"><strong>Barcelona trip</strong><span>Keep a list of questions and confirmed travel details.</span></div><div class="goal-row"><strong>Driving & first job</strong><span>Keep learner's permit practice and work logistics organized.</span></div></article></section>
+</main><footer>FAMILY & LIFE · MAKE ROOM FOR WHAT MATTERS</footer></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
+</body></html>

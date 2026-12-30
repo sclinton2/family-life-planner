@@ -1,55 +1,76 @@
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const today=new Date(); $('#todayLabel').textContent=today.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-function dayIndex(){const start=new Date(2026,11,28);const now=new Date(today.getFullYear(),today.getMonth(),today.getDate());return Math.floor((now-start)/86400000)+1}
-const chart={
-1:{name:'Day 1',items:[['Push-ups','3 × 8'],['Squats','3 × 10'],['Plank','20 seconds']]},
-2:{name:'Day 2',items:[['Incline push-ups','3 × 10'],['Lunges','2 × 10 each leg'],['Plank','25 seconds']]},
-3:{name:'Day 3',items:[['Push-ups','3 × 10'],['Squats','3 × 12'],['Mountain climbers','20 seconds']]},
-4:{name:'Day 4',rest:true},
-5:{name:'Day 5',items:[['Push-ups','3 × 10'],['Lunges','3 × 8 each leg'],['Plank','30 seconds']]},
-6:{name:'Day 6',items:[['Incline push-ups','3 × 12'],['Squats','3 × 12'],['Mountain climbers','25 seconds']]},
-7:{name:'Day 7',items:[['Max push-ups','Test day']]},
-8:{name:'Day 8',rest:true},
-9:{name:'Day 9',items:[['Decline push-ups','3 × 8'],['Lunges','3 × 10 each leg'],['Mountain climbers','30 seconds']]},
-10:{name:'Day 10',items:[['Push-ups','4 × 12'],['Squats','3 × 15'],['Plank','35 seconds']]},
-11:{name:'Day 11',items:[['Push-ups','4 × 12'],['Lunges','3 × 12 each leg'],['Plank','40 seconds']]},
-12:{name:'Day 12',rest:true},
-13:{name:'Day 13',items:[['Incline push-ups','3 × 15'],['Squats','3 × 15'],['Mountain climbers','35 seconds']]},
-14:{name:'Day 14',items:[['Push-ups','4 × 12'],['Squats','4 × 15'],['Plank','40 seconds']]},
-15:{name:'Day 15',items:[['Max push-ups','Test day']]},
-16:{name:'Day 16',rest:true},
-17:{name:'Day 17',items:[['Decline push-ups','3 × 10'],['Lunges','3 × 12 each leg'],['Mountain climbers','40 seconds']]},
-18:{name:'Day 18',items:[['Push-ups','4 × 15'],['Squats','4 × 15'],['Plank','45 seconds']]},
-19:{name:'Day 19',items:[['Push-ups','4 × 15'],['Lunges','3 × 15 each leg'],['Plank','45 seconds']]},
-20:{name:'Day 20',rest:true},
-21:{name:'Day 21',items:[['Incline push-ups','3 × 15'],['Squats','4 × 15'],['Mountain climbers','45 seconds']]},
-22:{name:'Day 22',items:[['Push-ups','5 × 12'],['Squats','chart image partly cut off']]},
-23:{name:'Day 23',items:[['Decline push-ups','4 × 10'],['Lunges','chart image partly cut off']]},
-24:{name:'Day 24',rest:true},
-25:{name:'Day 25',items:[['Push-ups','5 × 15'],['Squats','chart image partly cut off']]},
-26:{name:'Day 26',items:[['Push-ups','5 × 15'],['Lunges','chart image partly cut off']]},
-27:{name:'Day 27',items:[['Incline push-ups','3 × 20'],['Squats','chart image partly cut off']]},
-28:{name:'Final test',items:[['Max push-ups','Test day']]}
-};
-const d=dayIndex(), plan=chart[d];
-function workoutHTML(){if(!plan)return '<p class="muted">Workout chart day '+d+' is not fully available in the uploaded image. Please confirm the remaining chart details.</p>';if(plan.rest)return '<div class="tag">REST DAY</div><p class="muted">Recovery is part of the plan. No chart workout today.</p>';return plan.items.map(x=>`<div class="exercise"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}
-$('#workoutDay').textContent=plan?plan.name:'Day '+d;
-$('#workoutDetails').innerHTML=workoutHTML();$('#wellnessWorkout').innerHTML=workoutHTML();
-const dateKey=today.toISOString().slice(0,10), storeKey='flp-'+dateKey;
-let state=JSON.parse(localStorage.getItem(storeKey)||'{}');
-function save(){localStorage.setItem(storeKey,JSON.stringify(state))}
-$$('[data-persist]').forEach(el=>{el.checked=!!state[el.dataset.persist];el.addEventListener('change',()=>{state[el.dataset.persist]=el.checked;save()})});
-let water=Number(state.water||0);
-function renderWater(){$('#waterTotal').textContent=water;$('#waterBar').style.width=Math.min(100,water/60*100)+'%';state.water=water;save()}
-$$('[data-water]').forEach(b=>b.addEventListener('click',()=>{water=Math.max(0,water+Number(b.dataset.water));renderWater()}));renderWater();
-$$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view))}));
-$('#saveNotes').addEventListener('click',()=>{localStorage.setItem('flp-family-notes',$('#familyNotes').value);alert('Note saved on this device.')});
-$('#familyNotes').value=localStorage.getItem('flp-family-notes')||'';
-let tasks=JSON.parse(localStorage.getItem('flp-tasks')||'[]');
-function renderTasks(){ $('#familyTasks').innerHTML=tasks.map((t,i)=>`<div class="task-item"><label><input type="checkbox" data-task="${i}" ${t.done?'checked':''}> ${t.text}<small>· ${t.who}</small></label><button data-delete="${i}" aria-label="Delete task">Remove</button></div>`).join('');$$('[data-task]').forEach(c=>c.addEventListener('change',()=>{tasks[+c.dataset.task].done=c.checked;saveTasks()}));$$('[data-delete]').forEach(b=>b.addEventListener('click',()=>{tasks.splice(+b.dataset.delete,1);saveTasks()}))}
-function saveTasks(){localStorage.setItem('flp-tasks',JSON.stringify(tasks));renderTasks()}
-$('#addTask').addEventListener('click',()=>{const text=$('#taskText').value.trim();if(!text)return;tasks.push({text,who:$('#taskWho').value,done:false});$('#taskText').value='';saveTasks()});renderTasks();
-let groceries=JSON.parse(localStorage.getItem('flp-groceries')||'[]');
-function renderGroceries(){$('#groceries').innerHTML=groceries.map((g,i)=>`<div class="task-item"><label><input type="checkbox" ${g.done?'checked':''} data-grocery="${i}"> ${g.text}</label><button data-gdel="${i}">Remove</button></div>`).join('');$$('[data-grocery]').forEach(c=>c.addEventListener('change',()=>{groceries[+c.dataset.grocery].done=c.checked;saveGroceries()}));$$('[data-gdel]').forEach(b=>b.addEventListener('click',()=>{groceries.splice(+b.dataset.gdel,1);saveGroceries()}))}
-function saveGroceries(){localStorage.setItem('flp-groceries',JSON.stringify(groceries));renderGroceries()}
-$('#addGrocery').addEventListener('click',()=>{const v=$('#groceryText').value.trim();if(!v)return;groceries.push({text:v,done:false});$('#groceryText').value='';saveGroceries()});renderGroceries();
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const msg = (s, text) => { const el=$(s); if(el) el.textContent=text||''; };
+  const url=window.FLP_SUPABASE_URL, key=window.FLP_SUPABASE_ANON_KEY;
+  if(!window.supabase || !url || !key || key.includes('PASTE_')) { msg('#authMessage','Setup is not complete yet. Add your Supabase publishable key to config.js before signing in.'); return; }
+  const db=window.supabase.createClient(url,key);
+  let user=null, familyId=null, members=[];
+  const todayKey=()=>new Date().toLocaleDateString('en-CA');
+  const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function notice(text){msg('#authMessage',text);}
+  function showApp(on){$('#authScreen').hidden=on;$('#appShell').hidden=!on;}
+  async function authAction(kind){
+    const email=$('#authEmail').value.trim().toLowerCase(), password=$('#authPassword').value, name=$('#authName').value.trim();
+    if(!email||!password){notice('Enter your email and password.');return;}
+    if(kind==='signup'&&password.length<8){notice('Use a password with at least 8 characters.');return;}
+    notice('Please wait…');
+    const result=kind==='signup'?await db.auth.signUp({email,password,options:{data:{full_name:name||email.split('@')[0]},emailRedirectTo:location.origin+location.pathname}}):await db.auth.signInWithPassword({email,password});
+    if(result.error){notice(result.error.message);return;}
+    if(kind==='signup'&&!result.data.session){notice('Account created. Check your email to confirm your address, then return here and sign in.');return;}
+    await start(result.data.user);
+  }
+  async function start(u){
+    user=u; $('#signedInAs').textContent=u.email||'Signed in'; showApp(true);
+    const {data,error}=await db.from('family_members').select('family_id,user_id,role,display_name').eq('user_id',u.id).limit(1);
+    if(error){alert('Could not load your family membership: '+error.message);return;}
+    if(data&&data.length){familyId=data[0].family_id;$('#familySetupCard').hidden=true;$('#familyContent').hidden=false;await loadFamily();}
+    else {familyId=null;$('#familySetupCard').hidden=false;$('#familyContent').hidden=true;}
+    initPersonal();
+  }
+  async function loadFamily(){
+    const [m,n,t,g]=await Promise.all([
+      db.from('family_members').select('user_id,role,display_name').eq('family_id',familyId),
+      db.from('family_notes').select('id,content,created_at').eq('family_id',familyId).order('created_at',{ascending:false}),
+      db.from('family_tasks').select('id,title,assigned_to,completed,created_at').eq('family_id',familyId).order('created_at',{ascending:false}),
+      db.from('family_groceries').select('id,item,completed,created_at').eq('family_id',familyId).order('created_at',{ascending:false})
+    ]);
+    for(const r of [m,n,t,g]) if(r.error){alert('Family data could not be loaded: '+r.error.message);return;}
+    members=m.data||[]; renderMembers(); renderNotes(n.data||[]); renderTasks(t.data||[]); renderGroceries(g.data||[]);
+    const me=members.find(x=>x.user_id===user.id); const owner=me&&me.role==='owner';
+    $('#inviteAdmin').hidden=!owner; $('#notOwnerText').hidden=owner;
+    $('#taskWho').innerHTML=members.map(x=>`<option value="${x.user_id}">${safe(x.display_name||'Family member')}</option>`).join('');
+  }
+  function renderMembers(){ $('#memberList').innerHTML=members.map(m=>`<div class="task-item"><span>${safe(m.display_name||'Family member')}</span><small>${safe(m.role)}</small></div>`).join('')||'No members yet.'; }
+  function renderNotes(rows){ $('#familyNotesList').innerHTML=rows.map(n=>`<div class="saved-note">${safe(n.content)}<small>${new Date(n.created_at).toLocaleString()}</small></div>`).join(''); }
+  function renderTasks(rows){ $('#familyTasks').innerHTML=rows.map(t=>{const m=members.find(x=>x.user_id===t.assigned_to);return `<div class="task-item"><label><input type="checkbox" data-task="${t.id}" ${t.completed?'checked':''}> ${safe(t.title)} <small>· ${safe(m?.display_name||'Unassigned')}</small></label><button data-task-delete="${t.id}" aria-label="Remove task">Remove</button></div>`;}).join('')||'<p class="muted">No shared tasks yet.</p>'; $$('[data-task]').forEach(el=>el.addEventListener('change',async()=>{const {error}=await db.from('family_tasks').update({completed:el.checked}).eq('id',el.dataset.task);if(error)alert(error.message);else await refreshTasks();})); $$('[data-task-delete]').forEach(el=>el.addEventListener('click',async()=>{if(!confirm('Remove this task?'))return;const {error}=await db.from('family_tasks').delete().eq('id',el.dataset.task);if(error)alert(error.message);else await refreshTasks();})); }
+  async function refreshTasks(){const {data,error}=await db.from('family_tasks').select('id,title,assigned_to,completed,created_at').eq('family_id',familyId).order('created_at',{ascending:false});if(error)alert(error.message);else renderTasks(data||[]);}
+  function renderGroceries(rows){ $('#groceries').innerHTML=rows.map(g=>`<div class="task-item"><label><input type="checkbox" data-grocery="${g.id}" ${g.completed?'checked':''}> ${safe(g.item)}</label><button data-grocery-delete="${g.id}">Remove</button></div>`).join('')||'<p class="muted">Your shared grocery list is empty.</p>'; $$('[data-grocery]').forEach(el=>el.addEventListener('change',async()=>{const {error}=await db.from('family_groceries').update({completed:el.checked}).eq('id',el.dataset.grocery);if(error)alert(error.message);else await refreshGroceries();})); $$('[data-grocery-delete]').forEach(el=>el.addEventListener('click',async()=>{const {error}=await db.from('family_groceries').delete().eq('id',el.dataset.grocery);if(error)alert(error.message);else await refreshGroceries();})); }
+  async function refreshGroceries(){const {data,error}=await db.from('family_groceries').select('id,item,completed,created_at').eq('family_id',familyId).order('created_at',{ascending:false});if(error)alert(error.message);else renderGroceries(data||[]);}
+  $('#signInBtn').addEventListener('click',()=>authAction('signin')); $('#signUpBtn').addEventListener('click',()=>authAction('signup'));
+  $('#signOutBtn').addEventListener('click',async()=>{await db.auth.signOut();user=null;familyId=null;showApp(false);notice('You have signed out.');});
+  $('#createFamilyBtn').addEventListener('click',async()=>{const name=$('#familyName').value.trim();if(!name){alert('Enter a family name first.');return;}const {data,error}=await db.rpc('create_family',{_name:name});if(error){alert('Could not create family: '+error.message);return;}await start(user);});
+  $('#acceptInviteBtn').addEventListener('click',async()=>{const code=$('#inviteCodeInput').value.trim();if(!code){alert('Enter the invitation code.');return;}const {data,error}=await db.rpc('accept_family_invite',{_invite_code:code});if(error){alert('Could not accept invitation: '+error.message);return;}await start(user);});
+  $('#createInviteBtn').addEventListener('click', async () => {
+    const email = $('#inviteEmail').value.trim().toLowerCase();
+    if (!email) { alert('Enter the invited person email.'); return; }
+    const bytes = new Uint8Array(24);
+    crypto.getRandomValues(bytes);
+    const code = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+    const { error } = await db.rpc('create_family_invite', { _email: email, _role: 'member', _invite_code: code });
+    if (error) { alert('Could not create invitation: ' + error.message); return; }
+    $('#inviteResult').textContent = 'Invitation code for ' + email + ': ' + code + ' — share this code privately.';
+  });
+  $('#saveNoteBtn').addEventListener('click',async()=>{const content=$('#familyNoteText').value.trim();if(!content)return;const {error}=await db.from('family_notes').insert({family_id:familyId,content,created_by:user.id});if(error){alert(error.message);return;}$('#familyNoteText').value='';const {data}=await db.from('family_notes').select('id,content,created_at').eq('family_id',familyId).order('created_at',{ascending:false});renderNotes(data||[]);});
+  $('#addTaskBtn').addEventListener('click',async()=>{const title=$('#taskText').value.trim();if(!title)return;const assigned=$('#taskWho').value||null;const {error}=await db.from('family_tasks').insert({family_id:familyId,title,assigned_to:assigned,created_by:user.id,completed:false});if(error){alert(error.message);return;}$('#taskText').value='';await refreshTasks();});
+  $('#addGroceryBtn').addEventListener('click',async()=>{const item=$('#groceryText').value.trim();if(!item)return;const {error}=await db.from('family_groceries').insert({family_id:familyId,item,created_by:user.id,completed:false});if(error){alert(error.message);return;}$('#groceryText').value='';await refreshGroceries();});
+  function initPersonal(){const date=todayKey(),prefix='flp-'+user.id+'-'+date;let state=JSON.parse(localStorage.getItem(prefix)||'{}');$$('[data-persist]').forEach(el=>{el.checked=!!state[el.dataset.persist];el.onchange=()=>{state[el.dataset.persist]=el.checked;localStorage.setItem(prefix,JSON.stringify(state));};});
+    const day=Math.floor((new Date(new Date().toLocaleDateString())-new Date(2026,11,28))/86400000)+1;let plan=day===1?'<div class="exercise"><span>Push-ups</span><strong>3 × 8</strong></div><div class="exercise"><span>Squats</span><strong>3 × 10</strong></div><div class="exercise"><span>Plank</span><strong>20 seconds</strong></div>':day===2?'<div class="exercise"><span>Incline push-ups</span><strong>3 × 10</strong></div><div class="exercise"><span>Lunges</span><strong>2 × 10 each leg</strong></div><div class="exercise"><span>Plank</span><strong>25 seconds</strong></div>':day===4||day===8||day===12||day===16||day===20||day===24?'<span class="tag">REST DAY</span>':'<p class="muted">Day '+day+': please check the original workout chart before adding exercises. Later days have not been verified.</p>';
+    $('#workoutDay').textContent='Day '+day;$('#workoutDetails').innerHTML=plan;$('#wellnessWorkout').innerHTML=plan;
+    let water=0; db.from('daily_water').select('water_oz').eq('user_id',user.id).eq('entry_date',date).maybeSingle().then(({data,error})=>{if(error){console.warn(error.message);return;}water=Number(data?.water_oz||0);drawWater();});
+    async function drawWater(){ $('#waterTotal').textContent=water;$('#waterBar').style.width=Math.min(100,water/60*100)+'%';const {error}=await db.from('daily_water').upsert({user_id:user.id,entry_date:date,water_oz:water,updated_at:new Date().toISOString()},{onConflict:'user_id,entry_date'});if(error)console.warn('Water save failed:',error.message); }
+    $$('[data-water]').forEach(b=>b.onclick=()=>{water=Math.max(0,water+Number(b.dataset.water));drawWater();});
+  }
+  $$('.tab').forEach(b=>b.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));}));
+  db.auth.getSession().then(({data})=>{if(data.session)start(data.session.user);else showApp(false);});
+  db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){showApp(false);} });
+})();
